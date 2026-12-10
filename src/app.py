@@ -110,6 +110,7 @@ class Question(BaseModel):
         ...,
         min_length=3,
         max_length=1000,
+        pattern=r"\S",
         description="User question about policies",
         json_schema_extra={"example": "What are the MFA requirements?"},
     )
@@ -140,6 +141,10 @@ class ErrorResponse(BaseModel):
 
     error: str = Field(..., description="Error type")
     detail: str = Field(..., description="Error details")
+
+
+class RefusalResponse(BaseModel):
+    detail: str
 
 
 class HealthResponse(BaseModel):
@@ -206,8 +211,8 @@ async def get_metrics():
     response_model=Answer,
     responses={
         400: {
-            "model": ErrorResponse,
-            "description": "Invalid request or low confidence",
+            "model": RefusalResponse,
+            "description": "No supporting evidence or guardrail refusal",
         },
         500: {"model": ErrorResponse, "description": "Internal server error"},
     },
