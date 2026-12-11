@@ -97,7 +97,7 @@ jobs:
                 )
               ][0] // empty' <<<"${open_alerts}"
           )"
-          issue_number="$(jq -r '.number // empty' <<<"${issue_record:-{}}")"
+          issue_number="$(jq -r '.number // empty' <<<"${issue_record:-null}")"
           run_marker="<!-- ci-failure-alert:${WORKFLOW_ID}:${latest_id}:${latest_attempt} -->"
           details="Workflow: ${workflow_name}
           Conclusion: ${conclusion}
